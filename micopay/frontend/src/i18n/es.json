@@ -494,6 +494,7 @@
     "back": "Volver",
     "close": "Cerrar",
     "copyPublicKey": "Copiar clave pública",
+    "sendMessage": "Enviar mensaje",
     "notifications": "Notificaciones",
     "notificationsPending": "Notificaciones, {{count}} pendientes",
     "userAvatar": "Foto de perfil"

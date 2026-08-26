@@ -93,9 +93,10 @@ const ChatRoom = ({
                 <div className="flex items-center gap-3">
                     <button 
                         onClick={onBack}
+                        aria-label={t('a11y.back')}
                         className="p-2 hover:bg-surface-container-low transition-colors rounded-full text-primary"
                     >
-                        <span className="material-symbols-outlined">arrow_back</span>
+                        <span aria-hidden="true" className="material-symbols-outlined">arrow_back</span>
                     </button>
                     <div className="flex items-center gap-2">
                         <div className="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold">
@@ -256,7 +257,7 @@ const ChatRoom = ({
                                 onClick={onViewQR}
                                 className="flex items-center justify-center gap-3 w-full h-[46px] rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-600/20"
                             >
-                                <span className="material-symbols-outlined">qr_code_scanner</span>
+                                <span aria-hidden="true" className="material-symbols-outlined">qr_code_scanner</span>
                                 <span className="font-body text-sm">{t('chatRoom.scanClientQr')}</span>
                             </button>
                         )}
@@ -264,7 +265,7 @@ const ChatRoom = ({
                             onClick={onViewQR}
                             className="flex items-center justify-center gap-3 w-full h-[46px] rounded-lg bg-primary text-white font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-primary/20"
                         >
-                            <span className="material-symbols-outlined">qr_code_2</span>
+                            <span aria-hidden="true" className="material-symbols-outlined">qr_code_2</span>
                             <span className="font-body text-sm">{t('chatRoom.viewMyQr')}</span>
                         </button>
                     </div>
@@ -294,6 +295,7 @@ const ChatRoom = ({
                         <button 
                             onClick={handleSendMessage}
                             disabled={isSending || !inputValue.trim()}
+                            aria-label={t('a11y.sendMessage')}
                             className="w-11 h-11 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all mb-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {isSending ? (

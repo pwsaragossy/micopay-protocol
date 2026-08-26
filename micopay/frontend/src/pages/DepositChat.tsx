@@ -86,9 +86,10 @@ const DepositChat = ({
                 <div className="flex items-center gap-4">
                     <button 
                         onClick={onBack}
+                        aria-label={t('a11y.back')}
                         className="flex items-center justify-center p-2 text-[#00694C] hover:bg-[#E7F6FF] transition-colors rounded-full active:scale-95 duration-150"
                     >
-                        <span className="material-symbols-outlined">arrow_back</span>
+                        <span aria-hidden="true" className="material-symbols-outlined">arrow_back</span>
                     </button>
                     <div className="flex flex-col">
                         <div className="flex items-center gap-2">
@@ -206,7 +207,7 @@ const DepositChat = ({
                             className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-container text-white font-bold text-sm shadow-lg shadow-primary/20 hover:brightness-110 transition-all active:scale-95 disabled:opacity-50"
                             disabled={isSending}
                         >
-                            <span className="material-symbols-outlined !text-[20px]">qr_code_2</span>
+                            <span aria-hidden="true" className="material-symbols-outlined !text-[20px]">qr_code_2</span>
                             {t('chatRoom.viewMyQrAgent')}
                         </button>
                     </div>
@@ -230,6 +231,7 @@ const DepositChat = ({
                         <button 
                             onClick={handleSendMessage}
                             disabled={isSending || !inputValue.trim()}
+                            aria-label={t('a11y.sendMessage')}
                             className="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {isSending ? (

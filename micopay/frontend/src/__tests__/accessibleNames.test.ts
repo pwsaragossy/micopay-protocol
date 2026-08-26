@@ -12,14 +12,14 @@ import { join, relative } from 'node:path';
  */
 
 const SRC = join(__dirname, '..');
-// Chat surfaces are owned by APK-5 and excluded until it merges.
-const EXCLUDED = new Set(['ChatRoom.tsx', 'DepositChat.tsx']);
 
+// APK-5 (#366) merged first, as this issue requires, so the chat screens are no
+// longer excluded: every .tsx under src/ is checked.
 function tsxFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) return tsxFiles(full);
-    return entry.endsWith('.tsx') && !EXCLUDED.has(entry) ? [full] : [];
+    return entry.endsWith('.tsx') ? [full] : [];
   });
 }
 
@@ -107,17 +107,19 @@ describe('accessible names on buttons (APK-6)', () => {
   // aria-label, that text joins the accessible name and TalkBack reads it out before
   // the real label. aria-label wins over contents, so the buttons fixed above are
   // immune — these are the ones that carry visible text instead.
-  const AC_SCREENS = [
+  const COVERED = [
     'pages/PayHub.tsx',
     'pages/Profile.tsx',
     'pages/History.tsx',
     'pages/DepositMap.tsx',
     'pages/ExploreMap.tsx',
+    'pages/ChatRoom.tsx',
+    'pages/DepositChat.tsx',
   ];
 
-  it('hides decorative icons from the name on the acceptance-criteria screens', () => {
+  it('hides decorative icons from the name on every screen this PR covers', () => {
     const leaking = all
-      .filter((b) => AC_SCREENS.includes(b.file) && !b.openTag.includes('aria-label'))
+      .filter((b) => COVERED.includes(b.file) && !b.openTag.includes('aria-label'))
       .filter((b) =>
         (b.inner.match(ICON_SPAN) ?? []).some((span) => !/aria-hidden/.test(span)),
       )

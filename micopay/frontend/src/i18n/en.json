@@ -494,6 +494,7 @@
     "back": "Go back",
     "close": "Close",
     "copyPublicKey": "Copy public key",
+    "sendMessage": "Send message",
     "notifications": "Notifications",
     "notificationsPending": "Notifications, {{count}} pending",
     "userAvatar": "Profile picture"
